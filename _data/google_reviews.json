@@ -1,26 +1,26 @@
 {
   "source": "google",
   "rating": 5.0,
-  "total_reviews": 2,
-  "google_maps_url": "",
-  "write_review_url": "",
-  "updated_at": "2026-05-01",
+  "total_reviews": 3,
+  "google_maps_url": "https://maps.google.com/?cid=17519206828182106920&g_mp=CiVnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLkdldFBsYWNlEAIYBCAA",
+  "write_review_url": "https://search.google.com/local/writereview?placeid=ChIJv1UuFNMVx0cRKHNkHMq5IPM",
+  "updated_at": "2026-12-14",
   "reviews": [
-    {
-      "author": "Ton Gerrits",
-      "rating": 5,
-      "date": "mei 2026",
-      "text": "Tim is een erg fijne trainer. Hij geeft enorm goede uitleg en blijft je coachen op je techniek, maar ook aanmoedigen om nog net dat laatste stapje te zetten!!",
-      "profile_photo_url": "",
-      "author_url": ""
-    },
     {
       "author": "Joris Klomp",
       "rating": 5,
       "date": "mei 2026",
       "text": "Erg gedreven om voor jou het optimale resultaat te behalen. Techniek stukken verbeterd.",
-      "profile_photo_url": "",
-      "author_url": ""
+      "profile_photo_url": "https://lh3.googleusercontent.com/a/ACg8ocIfOa9zK36OM2_HN0gushOcxdc0uosiar7x-nUmGQ6_ltY8xw=s128-c0x00000000-cc-rp-mo",
+      "author_url": "https://www.google.com/maps/contrib/107330040028971155058/reviews"
+    },
+    {
+      "author": "Ton Gerrits",
+      "rating": 5,
+      "date": "mei 2026",
+      "text": "Tim is een erg fijne trainer. Hij geeft enorm goede uitleg en blijft je coachen op je techniek, maar ook aanmoedigen om nog net dat laatste stapje te zetten!!",
+      "profile_photo_url": "https://lh3.googleusercontent.com/a-/ALV-UjWhrHsV2bBOgW3jd02DAjjbS-pJPJ9T1iVdTAVS9uJSbWaV9DMo=s128-c0x00000000-cc-rp-mo",
+      "author_url": "https://www.google.com/maps/contrib/117390965654597392674/reviews"
     }
   ]
 }
