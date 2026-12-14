@@ -25,6 +25,19 @@ header:
       # @end locale config
     url: /about
 
+  - titles:
+      # @start locale config
+      en      : &EN  Reviews
+      en-GB   : *EN
+      en-US   : *EN
+      en-CA   : *EN
+      en-AU   : *EN
+      nl      : &NL  Ervaringen
+      nl-NL   : *NL
+      nl-BE   : *NL
+      # @end locale config
+    url: /ervaringen
+
   # - titles:
   #     # @start locale config
   #     en      : &EN  Niche
