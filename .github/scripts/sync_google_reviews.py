@@ -14,6 +14,7 @@ import urllib.request
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DATA_FILE = ROOT_DIR / "_data" / "google_reviews.json"
+WRITE_REVIEW_URL = "https://g.page/r/CShzZBzKuSDzEBM/review"
 
 NL_MONTHS = {
     1: "januari",
@@ -53,7 +54,7 @@ def format_nl_date(iso_str: str, fallback: str = "") -> str:
         return fallback
 
 
-def transform_place_response(payload: dict, place_id: str, today_iso: str) -> dict:
+def transform_place_response(payload: dict, today_iso: str) -> dict:
     """Convert a Google Places API (New) response into _data/google_reviews.json structure."""
     raw_reviews = payload.get("reviews") or []
     sorted_reviews = sorted(
@@ -101,19 +102,12 @@ def transform_place_response(payload: dict, place_id: str, today_iso: str) -> di
     except (TypeError, ValueError):
         total_reviews = len(reviews)
 
-    clean_place_id = urllib.parse.quote(place_id.strip(), safe="") if place_id else ""
-    write_review_url = (
-        f"https://search.google.com/local/writereview?placeid={clean_place_id}"
-        if clean_place_id
-        else ""
-    )
-
     return {
         "source": "google",
         "rating": overall_rating,
         "total_reviews": total_reviews,
         "google_maps_url": safe_https(payload.get("googleMapsUri", "")),
-        "write_review_url": write_review_url,
+        "write_review_url": WRITE_REVIEW_URL,
         "updated_at": today_iso,
         "reviews": reviews,
     }
@@ -161,11 +155,11 @@ def run_self_test() -> None:
         ],
     }
 
-    result = transform_place_response(sample_payload, "ChIJTest123", "2026-05-15")
+    result = transform_place_response(sample_payload, "2026-05-15")
     assert result["rating"] == 5.0
     assert result["total_reviews"] == 12
     assert result["google_maps_url"] == "https://maps.google.com/?cid=999"
-    assert result["write_review_url"] == "https://search.google.com/local/writereview?placeid=ChIJTest123"
+    assert result["write_review_url"] == WRITE_REVIEW_URL
     assert len(result["reviews"]) == 2
     assert result["reviews"][0]["author"] == "Ton Gerrits"
     assert result["reviews"][0]["rating"] == 5
@@ -210,7 +204,7 @@ def main() -> int:
         return 1
 
     today_iso = datetime.now(timezone.utc).date().isoformat()
-    output = transform_place_response(payload, place_id, today_iso)
+    output = transform_place_response(payload, today_iso)
 
     if not output["reviews"] and DATA_FILE.exists():
         try:
