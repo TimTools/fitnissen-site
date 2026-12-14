@@ -1,0 +1,20 @@
+{%- unless page.url == '/contact' or page.url == '/contact/' or page.url == '/contact.html' -%}
+  {%- if site.client_capacity.is_full -%}
+    {%- assign _mcta_text = site.client_capacity.cta_text | default: 'Contact opnemen' -%}
+    {%- assign _mcta_raw_url = site.client_capacity.cta_url | default: '/contact' -%}
+  {%- else -%}
+    {%- assign _mcta_text = 'Plan een gratis intake' -%}
+    {%- assign _mcta_raw_url = '/contact' -%}
+  {%- endif -%}
+  {%- include snippets/get-nav-url.html path=_mcta_raw_url -%}
+  {%- assign _mcta_url = __return -%}
+  {%- assign _mcta_proto = _mcta_url | slice: 0, 4 -%}
+  <nav class="mobile-cta-bar d-print-none" aria-label="Snelle actie">
+    <a href="{{ _mcta_url }}"{% if _mcta_proto == 'http' %} target="_blank" rel="noopener noreferrer"{% endif %} class="button button--primary button--pill mobile-cta-bar__primary">{{ _mcta_text }}</a>
+    {%- if site.client_capacity.is_full -%}
+      <a href="https://ig.me/m/fitnissen_pt" target="_blank" rel="noopener noreferrer" class="mobile-cta-bar__icon" aria-label="Stuur een bericht via Instagram" title="Instagram DM"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+    {%- else -%}
+      <a href="mailto:{{ site.email }}" class="mobile-cta-bar__icon" aria-label="Stuur een e-mail" title="E-mail"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+    {%- endif -%}
+  </nav>
+{%- endunless -%}

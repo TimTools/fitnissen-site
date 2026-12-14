@@ -1,0 +1,28 @@
+{%- if site.client_capacity.is_full -%}
+  {%- assign _ccta_raw_url = site.client_capacity.cta_url | default: '/contact' -%}
+{%- else -%}
+  {%- assign _ccta_raw_url = '/contact' -%}
+{%- endif -%}
+{%- include snippets/get-nav-url.html path=_ccta_raw_url -%}
+{%- assign _ccta_url = __return -%}
+{%- assign _ccta_proto = _ccta_url | slice: 0, 4 -%}
+<section class="closing-cta-section" aria-labelledby="closing-cta-title">
+  <div class="closing-cta-card">
+    {%- if site.client_capacity.is_full -%}
+      <span class="closing-cta-badge"><span class="capacity-dot-pulse"></span> {{ site.client_capacity.status_badge | default: 'In voorbereiding' }}</span>
+      <h2 id="closing-cta-title" class="closing-cta-title">Benieuwd wat er nu al mogelijk is?</h2>
+      <p class="closing-cta-desc">Achter de schermen werk ik aan een vaste trainingsruimte in Overloon. Heb je een vraag of wil je alvast vrijblijvend kennismaken? Stuur gerust een bericht.</p>
+      <div class="closing-cta-actions">
+        <a href="{{ _ccta_url }}"{% if _ccta_proto == 'http' %} target="_blank" rel="noopener noreferrer"{% endif %} class="button button--primary button--pill button--lg">{{ site.client_capacity.cta_text | default: 'Contact opnemen' }}</a>
+        <a href="https://ig.me/m/fitnissen_pt" target="_blank" rel="noopener noreferrer" class="button button--secondary button--pill button--lg"><i class="fab fa-instagram" aria-hidden="true"></i> Stuur een DM</a>
+      </div>
+    {%- else -%}
+      <h2 id="closing-cta-title" class="closing-cta-title">Eerst kennismaken, dan beslissen</h2>
+      <p class="closing-cta-desc">Plan een vrijblijvende intake in Overloon. We bespreken jouw doelen, agenda en belastbaarheid — daarna hoor je direct wat past.</p>
+      <div class="closing-cta-actions">
+        <a href="{{ '/contact' | relative_url }}" class="button button--primary button--pill button--lg">Plan een gratis intake</a>
+        <a href="mailto:{{ site.email }}" class="button button--secondary button--pill button--lg"><i class="fas fa-envelope" aria-hidden="true"></i> Stuur een e-mail</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

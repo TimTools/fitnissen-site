@@ -74,6 +74,85 @@
 <meta name="description" content="{%- if page.excerpt -%}{{ page.excerpt | strip_html | strip_newlines | strip | truncate: 160 }}{%- else -%}{{ site.description }}{%- endif -%}">
 <link rel="canonical" href="{%- include snippets/page-url.html -%}">
 
+{%- assign _meta_title = page.title_html | default: page.title | default: site.title | strip_html | strip_newlines | strip -%}
+{%- if page.excerpt -%}
+  {%- assign _meta_desc = page.excerpt | strip_html | strip_newlines | strip | truncate: 160 -%}
+{%- else -%}
+  {%- assign _meta_desc = site.description | strip_html | strip_newlines | strip -%}
+{%- endif -%}
+{%- capture _meta_url -%}{%- include snippets/page-url.html -%}{%- endcapture -%}
+{%- assign _meta_url = _meta_url | strip -%}
+{%- assign _raw_img = page.cover | default: page.article_header.background_image.src | default: '/assets/images/bike_compressed.jpg' -%}
+{%- assign _img_proto = _raw_img | slice: 0, 4 -%}
+{%- if _img_proto == 'http' -%}
+  {%- assign _meta_image = _raw_img -%}
+{%- else -%}
+  {%- assign _img_lead = _raw_img | slice: 0, 1 -%}
+  {%- if _img_lead != '/' -%}
+    {%- assign _raw_img = _raw_img | prepend: '/' -%}
+  {%- endif -%}
+  {%- assign _meta_image = _raw_img | prepend: site.url -%}
+{%- endif -%}
+{%- if page.collection == 'posts' or page.layout == 'article' -%}
+  {%- assign _og_type = 'article' -%}
+{%- else -%}
+  {%- assign _og_type = 'website' -%}
+{%- endif -%}
+
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:type" content="{{ _og_type }}">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="{{ _meta_title | escape }}">
+<meta property="og:description" content="{{ _meta_desc | escape }}">
+<meta property="og:url" content="{{ _meta_url | escape }}">
+<meta property="og:image" content="{{ _meta_image | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _meta_title | escape }}">
+<meta name="twitter:description" content="{{ _meta_desc | escape }}">
+<meta name="twitter:image" content="{{ _meta_image | escape }}">
+
+{%- if page.url == '/' or page.url == '/index.html' -%}
+  {%- assign _gr = site.data.google_reviews -%}
+  {%- assign _gr_total = 0 -%}
+  {%- if _gr -%}
+    {%- assign _gr_total = _gr.total_reviews | default: _gr.reviews.size | default: 0 | plus: 0 -%}
+  {%- endif -%}
+  {%- assign _gr_maps = _gr.google_maps_url | default: '' -%}
+  {%- assign _logo_abs = '/assets/logos/logo_white-blue.png' | prepend: site.url -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["LocalBusiness", "SportsActivityLocation"],
+    "name": {{ site.title | jsonify }},
+    "description": {{ site.description | jsonify }},
+    "url": {{ site.url | jsonify }},
+    "email": {{ site.email | jsonify }},
+    "image": {{ _meta_image | jsonify }},
+    "logo": {{ _logo_abs | jsonify }},
+    "areaServed": [
+      { "@type": "City", "name": "Overloon" },
+      { "@type": "AdministrativeArea", "name": "Land van Cuijk" }
+    ],
+    "founder": {
+      "@type": "Person",
+      "name": "Tim Nissen",
+      "jobTitle": "Personal Trainer & Weightlifting Coach"
+    },
+    "sameAs": [
+      "https://www.instagram.com/fitnissen_pt/"{%- if _gr_maps != '' -%},
+      {{ _gr_maps | jsonify }}{%- endif -%}
+    ]{%- if _gr and _gr.rating and _gr_total > 0 -%},
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": {{ _gr.rating | round: 1 }},
+      "bestRating": 5,
+      "worstRating": 1,
+      "ratingCount": {{ _gr_total }}
+    }{%- endif -%}
+  }
+  </script>
+{%- endif -%}
+
 {%- assign _paths_rss = site.paths.rss | default: site.data.variables.default.paths.rss -%}
 {%- include snippets/get-nav-url.html path=_paths_rss -%}
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ __return }}">
