@@ -1,0 +1,84 @@
+{%- assign _gr = site.data.google_reviews -%}
+{%- if _gr and _gr.reviews and _gr.reviews.size > 0 -%}
+  {%- assign _gr_rating_pct = _gr.rating | default: 5.0 | times: 20 | round -%}
+  {%- assign _gr_rating_raw = _gr.rating | default: 5.0 | round: 1 | append: '' -%}
+  {%- unless _gr_rating_raw contains '.' -%}
+    {%- assign _gr_rating_raw = _gr_rating_raw | append: '.0' -%}
+  {%- endunless -%}
+  {%- assign _gr_rating_display = _gr_rating_raw | replace: '.', ',' -%}
+  {%- assign _gr_count = _gr.total_reviews | default: _gr.reviews.size -%}
+  <section id="reviews" class="google-reviews-section" aria-labelledby="google-reviews-title">
+    <div class="google-reviews-inner">
+      <div class="google-reviews-header">
+        <div class="google-reviews-heading">
+          <div class="google-reviews-eyebrow">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+              <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.02v3.14C3.05 21.2 7.21 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.02 14.03A7.2 7.2 0 0 1 4.64 12c0-.7.13-1.39.38-2.03V6.83H1.02A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.02 5.17l4-3.14z"/>
+              <path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.82l3.5-3.5C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.8 1.02 6.83l4 3.14c.98-2.95 3.73-5.22 6.98-5.22z"/>
+            </svg>
+            <span>Google Reviews</span>
+          </div>
+          <h2 id="google-reviews-title" class="google-reviews-title">Wat klanten zeggen</h2>
+        </div>
+
+        <div class="google-reviews-summary">
+          <span class="google-reviews-score">{{ _gr_rating_display }}</span>
+          <span class="google-stars" role="img" aria-label="{{ _gr_rating_display }} van de 5 sterren">
+            <span class="google-stars__base" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+            <span class="google-stars__fill" style="width: {{ _gr_rating_pct }}%;" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+          </span>
+          <span class="google-reviews-count">{% if _gr_count == 1 %}1 review{% else %}{{ _gr_count }} reviews{% endif %} op Google</span>
+        </div>
+      </div>
+
+      <div class="google-reviews-grid">
+        {%- for _review in _gr.reviews -%}
+          {%- assign _rev_rating = _review.rating | default: 5 -%}
+          {%- assign _rev_pct = _rev_rating | times: 20 | round -%}
+          {%- assign _initial = _review.author | strip | slice: 0, 1 | upcase -%}
+          <article class="google-review-card">
+            <div class="google-review-card__top">
+              <div class="google-review-author">
+                {%- if _review.profile_photo_url and _review.profile_photo_url != "" -%}
+                  <img class="google-review-avatar google-review-avatar--img" src="{{ _review.profile_photo_url | escape }}" alt="{{ _review.author | escape }}" loading="lazy" referrerpolicy="no-referrer" width="44" height="44">
+                {%- else -%}
+                  <span class="google-review-avatar" aria-hidden="true">{{ _initial | escape }}</span>
+                {%- endif -%}
+                <div class="google-review-meta">
+                  <strong class="google-review-name">{{ _review.author | escape }}</strong>
+                  <span class="google-review-date">Google-review{% if _review.date and _review.date != '' %} &middot; {{ _review.date | escape }}{% endif %}</span>
+                </div>
+              </div>
+              <span class="google-stars google-stars--sm" role="img" aria-label="{{ _rev_rating }} van de 5 sterren">
+                <span class="google-stars__base" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                <span class="google-stars__fill" style="width: {{ _rev_pct }}%;" aria-hidden="true"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+              </span>
+            </div>
+            <blockquote class="google-review-text">
+              <p>&ldquo;{{ _review.text | escape }}&rdquo;</p>
+            </blockquote>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- assign _maps_url = _gr.google_maps_url | default: "" -%}
+      {%- assign _write_url = _gr.write_review_url | default: "" -%}
+      {%- if _maps_url != "" or _write_url != "" -%}
+        <div class="google-reviews-actions">
+          {%- if _maps_url != "" -%}
+            <a href="{{ _maps_url | escape }}" target="_blank" rel="noopener noreferrer" class="button button--secondary button--pill">
+              Bekijk alle reviews op Google <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            </a>
+          {%- endif -%}
+          {%- if _write_url != "" -%}
+            <a href="{{ _write_url | escape }}" target="_blank" rel="noopener noreferrer" class="button button--outline-primary button--pill">
+              Schrijf een review <i class="fas fa-pen" aria-hidden="true"></i>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}

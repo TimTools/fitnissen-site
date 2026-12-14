@@ -1,0 +1,26 @@
+{
+  "source": "google",
+  "rating": 5.0,
+  "total_reviews": 2,
+  "google_maps_url": "",
+  "write_review_url": "",
+  "updated_at": "2026-05-01",
+  "reviews": [
+    {
+      "author": "Ton Gerrits",
+      "rating": 5,
+      "date": "mei 2026",
+      "text": "Tim is een erg fijne trainer. Hij geeft enorm goede uitleg en blijft je coachen op je techniek, maar ook aanmoedigen om nog net dat laatste stapje te zetten!!",
+      "profile_photo_url": "",
+      "author_url": ""
+    },
+    {
+      "author": "Joris Klomp",
+      "rating": 5,
+      "date": "mei 2026",
+      "text": "Erg gedreven om voor jou het optimale resultaat te behalen. Techniek stukken verbeterd.",
+      "profile_photo_url": "",
+      "author_url": ""
+    }
+  ]
+}
