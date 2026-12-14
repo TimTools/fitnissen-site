@@ -19,7 +19,7 @@ en: &EN
   FOLLOW_US               : "Follow us on [NAME]."
   EMAIL_ME                : "Send me an Email."
   EMAIL_US                : "Send us an Email."
-  COPYRIGHT_DATES         : "2025"
+  COPYRIGHT_DATES         : "2025–2026"
 
 en-GB:
   <<: *EN
@@ -165,5 +165,32 @@ tr: &TR
   EMAIL_ME                : "Bana email ile ulaşın."
   EMAIL_US                : "Bize email ile ulaşın."
   COPYRIGHT_DATES         : "2025"
+
+## => Dutch
+########################
+nl: &NL
+  SUBSCRIBE               : "Abonneren"
+  READMORE                : "Lees meer"
+  SEARCH                  : "Zoeken"
+  CANCEL                  : "Annuleren"
+  VIEWS                   : "weergaven"
+  LAST_UPDATED            : "Laatst bijgewerkt"
+  PREVIOUS                : "VORIGE"
+  NEXT                    : "VOLGENDE"
+  ARTICLE_DATE_FORMAT     : "%d %b %Y"
+  ARTICLE_LIST_DATE_FORMAT: "%d %b"
+  STATISTICS              : "[POST_COUNT] artikelen, [PAGE_COUNT] pagina's."
+  LICENSE_ANNOUNCE        : "Dit werk valt onder een [LICENSE]-licentie."
+  POST_ON_GITHUB          : "Bewerk op GitHub"
+  FOLLOW_ME               : "Volg mij op [NAME]."
+  FOLLOW_US               : "Volg ons op [NAME]."
+  EMAIL_ME                : "Stuur een e-mail."
+  EMAIL_US                : "Stuur ons een e-mail."
+  COPYRIGHT_DATES         : "2025–2026"
+
+nl-NL:
+  <<: *NL
+nl-BE:
+  <<: *NL
 
 # @end locale config

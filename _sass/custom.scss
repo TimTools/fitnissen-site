@@ -38,12 +38,12 @@ html:not(.dark):not([data-theme="dark"]) {
   /* Typography */
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-muted: #64748b;
-  --text-accent: #059669;
+  --text-muted: #475569;
+  --text-accent: #047857;
 
   /* Borders & Shadows */
-  --border-subtle: rgba(15, 23, 42, 0.08);
-  --border-accent: rgba(16, 185, 129, 0.4);
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-accent: rgba(4, 120, 87, 0.45);
   --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
   --shadow-glow: 0 10px 30px rgba(16, 185, 129, 0.18);
@@ -66,8 +66,8 @@ html:not(.dark):not([data-theme="dark"]) {
     --footer-bg: linear-gradient(180deg, var(--bg-primary) 0%, #05080d 100%);
 
     --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
     --text-accent: #34d399;
 
     --border-subtle: rgba(255, 255, 255, 0.08);
@@ -94,8 +94,8 @@ html[data-theme="dark"] {
   --footer-bg: linear-gradient(180deg, var(--bg-primary) 0%, #05080d 100%);
 
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --text-accent: #34d399;
 
   --border-subtle: rgba(255, 255, 255, 0.08);
@@ -112,6 +112,15 @@ html[data-theme="dark"] {
 /* Base Body Improvements (Smooth scrolling & rendering) */
 html {
   scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 84px;
+}
+
+.modal,
+.page__search-modal {
+  z-index: 2000 !important;
 }
 
 body {
@@ -131,26 +140,26 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Universal Link Styling (prevent any base theme red #fc4d50) */
 a, a:link, a:visited {
-  color: var(--accent-primary);
+  color: var(--text-accent);
   text-decoration: none;
   transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
 a:hover, a:focus {
-  color: var(--accent-hover, #059669);
+  color: var(--accent-primary-hover);
 }
 
 /* Ensure narrative content links have clean emerald underline */
 .page__content a:not(.button),
 .about-main a:not(.button) {
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .page__content a:not(.button):hover,
 .about-main a:not(.button):hover {
-  color: var(--accent-hover, #059669) !important;
+  color: var(--accent-primary-hover) !important;
 }
 
 /* --- MODERN PAGE TRANSITIONS & ANIMATIONS --- */
@@ -484,7 +493,7 @@ html[data-theme="dark"] .theme-logo--default,
 }
 
 .navigation__item--active a {
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
   border: 1px solid var(--border-accent) !important;
   font-weight: 700 !important;
@@ -781,10 +790,18 @@ html[data-theme="light"] .about-cta-group .button--secondary,
 html[data-theme="light"] #benefits .button--secondary,
 :root:not([data-theme="dark"]) #benefits .button--secondary,
 html[data-theme="light"] .contact-card .button--secondary,
-:root:not([data-theme="dark"]) .contact-card .button--secondary {
+:root:not([data-theme="dark"]) .contact-card .button--secondary,
+html[data-theme="light"] .capacity-contact-actions .button--secondary,
+:root:not([data-theme="dark"]) .capacity-contact-actions .button--secondary,
+html[data-theme="light"] .capacity-notice-card .button--secondary,
+:root:not([data-theme="dark"]) .capacity-notice-card .button--secondary,
+html[data-theme="light"] .google-reviews-actions .button--secondary,
+:root:not([data-theme="dark"]) .google-reviews-actions .button--secondary,
+html[data-theme="light"] .closing-cta-actions .button--secondary,
+:root:not([data-theme="dark"]) .closing-cta-actions .button--secondary {
   background: var(--bg-card) !important;
   color: var(--text-primary) !important;
-  border: 2px solid var(--border-subtle) !important;
+  border: 2px solid rgba(15, 23, 42, 0.22) !important;
   box-shadow: var(--shadow-sm) !important;
 }
 
@@ -793,15 +810,23 @@ html[data-theme="light"] .about-cta-group .button--secondary:hover,
 html[data-theme="light"] #benefits .button--secondary:hover,
 :root:not([data-theme="dark"]) #benefits .button--secondary:hover,
 html[data-theme="light"] .contact-card .button--secondary:hover,
-:root:not([data-theme="dark"]) .contact-card .button--secondary:hover {
-  border-color: var(--accent-primary) !important;
-  color: var(--accent-primary) !important;
+:root:not([data-theme="dark"]) .contact-card .button--secondary:hover,
+html[data-theme="light"] .capacity-contact-actions .button--secondary:hover,
+:root:not([data-theme="dark"]) .capacity-contact-actions .button--secondary:hover,
+html[data-theme="light"] .capacity-notice-card .button--secondary:hover,
+:root:not([data-theme="dark"]) .capacity-notice-card .button--secondary:hover,
+html[data-theme="light"] .google-reviews-actions .button--secondary:hover,
+:root:not([data-theme="dark"]) .google-reviews-actions .button--secondary:hover,
+html[data-theme="light"] .closing-cta-actions .button--secondary:hover,
+:root:not([data-theme="dark"]) .closing-cta-actions .button--secondary:hover {
+  border-color: var(--text-accent) !important;
+  color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
 }
 
 .button--outline-primary {
-  border: 2px solid var(--accent-primary) !important;
-  color: var(--accent-primary) !important;
+  border: 2px solid var(--text-accent) !important;
+  color: var(--text-accent) !important;
   background: transparent !important;
 }
 
@@ -926,7 +951,7 @@ html[data-theme="light"] .contact-card .button--secondary:hover,
   width: 100%;
   font-size: 0.95rem !important;
   padding: 10px 18px !important;
-  border-radius: var(--radius-sm) !important;
+  border-radius: var(--radius-pill) !important;
   display: inline-flex !important;
   align-items: center;
   justify-content: center;
@@ -1159,7 +1184,7 @@ html[data-theme="light"] .contact-card .button--secondary:hover,
   align-items: center;
   gap: 5px;
   background: var(--accent-subtle);
-  color: var(--accent-primary);
+  color: var(--text-accent);
   border: 1px solid var(--border-accent);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
@@ -1205,7 +1230,7 @@ html[data-theme="light"] .contact-card .button--secondary:hover,
 .post-body a,
 .article__content a,
 .article__body a {
-  color: var(--accent-primary);
+  color: var(--text-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color var(--transition-fast);
@@ -1334,7 +1359,7 @@ html[data-theme="light"] .contact-card .button--secondary:hover,
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
@@ -1356,9 +1381,9 @@ html[data-theme="light"] .post-cta-buttons .button--secondary,
 
 html[data-theme="light"] .post-cta-buttons .button--secondary:hover,
 :root:not([data-theme="dark"]) .post-cta-buttons .button--secondary:hover {
-  border-color: var(--accent-primary) !important;
+  border-color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
 }
 
 /* Archive Tags */
@@ -1722,7 +1747,7 @@ html[data-theme="light"] .about-cert-card {
 .cert-tooltip-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   background: var(--accent-subtle);
   border: 1px solid var(--border-accent);
   padding: 1px 6px;
@@ -1741,7 +1766,7 @@ html[data-theme="light"] .about-cert-card {
 .cert-tooltip-footer a {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -1789,7 +1814,7 @@ html[data-theme="light"] .about-cert-card {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   margin-bottom: 0.75rem;
 }
 
@@ -1842,7 +1867,7 @@ html[data-theme="light"] .about-cert-card {
 }
 
 .about-section p a {
-  color: var(--accent-primary);
+  color: var(--text-accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1965,7 +1990,7 @@ html[data-theme="light"] .experience-badge {
 }
 
 .experience-badge--current {
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
   border-color: var(--border-accent) !important;
 }
@@ -1988,7 +2013,7 @@ html[data-theme="light"] .experience-badge {
 .experience-link:visited {
   font-size: 0.84rem;
   font-weight: 600;
-  color: var(--accent-primary) !important;
+  color: var(--text-accent) !important;
   text-decoration: none !important;
   display: inline-flex;
   align-items: center;
@@ -2350,7 +2375,7 @@ html[data-theme="light"] .capacity-notice-badge {
 
 .capacity-contact-sub {
   font-size: 0.84rem;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   font-weight: 600;
 }
 
@@ -2386,7 +2411,7 @@ html[data-theme="light"] .capacity-notice-badge {
 }
 
 .capacity-email-fallback a {
-  color: var(--accent-primary);
+  color: var(--text-accent);
   text-decoration: underline;
   font-weight: 600;
 }
@@ -2443,6 +2468,16 @@ html[data-theme="light"] .capacity-notice-badge {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 1.75rem;
+}
+
+.blog-grid:has(.blog-card:only-child) {
+  grid-template-columns: 1fr;
+}
+
+.blog-card:only-child {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .blog-card {
@@ -2502,7 +2537,7 @@ html[data-theme="light"] .capacity-notice-badge {
 
 .blog-card-tag {
   background: var(--accent-subtle);
-  color: var(--accent-primary);
+  color: var(--text-accent);
   padding: 2px 8px;
   border-radius: 999px;
   font-weight: 700;
@@ -2543,7 +2578,7 @@ html[data-theme="light"] .capacity-notice-badge {
   gap: 0.4rem;
   font-weight: 600;
   font-size: 0.92rem;
-  color: var(--accent-primary);
+  color: var(--text-accent);
   margin-top: auto;
 }
 
@@ -2715,7 +2750,7 @@ html[data-theme="light"] .capacity-notice-badge {
   justify-content: center;
   background: var(--accent-subtle);
   border: 1px solid var(--border-accent);
-  color: var(--accent-primary);
+  color: var(--text-accent);
   font-weight: 800;
   font-size: 1.05rem;
   object-fit: cover;
@@ -2774,8 +2809,8 @@ html[data-theme="light"] .capacity-notice-badge {
 }
 
 .google-reviews-actions .button--secondary:hover {
-  border-color: var(--accent-primary) !important;
-  color: var(--accent-primary) !important;
+  border-color: var(--text-accent) !important;
+  color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
   transform: translateY(-2px);
 }
@@ -2808,7 +2843,7 @@ html[data-theme="light"] .capacity-notice-badge {
   border-radius: var(--radius-pill);
   background: var(--accent-subtle);
   border: 1px solid var(--border-accent);
-  color: var(--accent-primary);
+  color: var(--text-accent);
   font-size: 0.82rem;
   font-weight: 700;
   margin-bottom: 1rem;
@@ -2844,8 +2879,8 @@ html[data-theme="light"] .capacity-notice-badge {
 }
 
 .closing-cta-actions .button--secondary:hover {
-  border-color: var(--accent-primary) !important;
-  color: var(--accent-primary) !important;
+  border-color: var(--text-accent) !important;
+  color: var(--text-accent) !important;
   background: var(--accent-subtle) !important;
   transform: translateY(-2px);
 }
@@ -2902,6 +2937,10 @@ html[data-theme="light"] .capacity-notice-badge {
 /* --- 9. MOBILE & RESPONSIVE OPTIMIZATIONS --- */
 
 @media (max-width: 768px) {
+  [id] {
+    scroll-margin-top: 132px;
+  }
+
   .hero--fullwidth {
     padding: 3rem 1.25rem;
     min-height: auto;
@@ -2985,14 +3024,14 @@ html[data-theme="light"] .capacity-notice-badge {
   .navigation__item a {
     padding: 6px 12px !important;
     font-size: 0.88rem !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: var(--nav-mobile-bg) !important;
+    border: 1px solid var(--border-subtle) !important;
   }
 
   .navigation__item--active a {
     background: rgba(16, 185, 129, 0.15) !important;
-    border-color: var(--accent-primary) !important;
-    color: var(--accent-primary) !important;
+    border-color: var(--border-accent) !important;
+    color: var(--text-accent) !important;
   }
 
   #hero-1 {
@@ -3060,6 +3099,11 @@ html[data-theme="light"] .capacity-notice-badge {
     grid-template-columns: 1fr;
   }
 
+  .google-review-card__top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
   .google-reviews-actions {
     flex-direction: column;
   }
@@ -3083,6 +3127,16 @@ html[data-theme="light"] .capacity-notice-badge {
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--border-subtle);
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.16);
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  .mobile-cta-bar.is-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
 
   .mobile-cta-bar__primary {

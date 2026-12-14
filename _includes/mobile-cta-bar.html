@@ -9,12 +9,35 @@
   {%- include snippets/get-nav-url.html path=_mcta_raw_url -%}
   {%- assign _mcta_url = __return -%}
   {%- assign _mcta_proto = _mcta_url | slice: 0, 4 -%}
-  <nav class="mobile-cta-bar d-print-none" aria-label="Snelle actie">
-    <a href="{{ _mcta_url }}"{% if _mcta_proto == 'http' %} target="_blank" rel="noopener noreferrer"{% endif %} class="button button--primary button--pill mobile-cta-bar__primary">{{ _mcta_text }}</a>
+  <nav id="mobileCtaBar" class="mobile-cta-bar d-print-none" aria-label="Snelle actie" aria-hidden="true">
+    <a href="{{ _mcta_url }}"{% if _mcta_proto == 'http' %} target="_blank" rel="noopener noreferrer"{% endif %} class="button button--primary button--pill mobile-cta-bar__primary">{{ _mcta_text | escape }}</a>
     {%- if site.client_capacity.is_full -%}
       <a href="https://ig.me/m/fitnissen_pt" target="_blank" rel="noopener noreferrer" class="mobile-cta-bar__icon" aria-label="Stuur een bericht via Instagram" title="Instagram DM"><i class="fab fa-instagram" aria-hidden="true"></i></a>
     {%- else -%}
       <a href="mailto:{{ site.email }}" class="mobile-cta-bar__icon" aria-label="Stuur een e-mail" title="E-mail"><i class="fas fa-envelope" aria-hidden="true"></i></a>
     {%- endif -%}
   </nav>
+  <script>
+    (function() {
+      var bar = document.getElementById('mobileCtaBar');
+      if (!bar || !('IntersectionObserver' in window)) return;
+      var targets = document.querySelectorAll('.article__header--overlay, #hero-1 .menu, #benefits, .closing-cta-card, .about-cta-group, .blog-cta-banner, .post-cta-box, .footer');
+      if (!targets.length) {
+        bar.classList.add('is-visible');
+        bar.setAttribute('aria-hidden', 'false');
+        return;
+      }
+      var visibleTargets = new Set();
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) visibleTargets.add(entry.target);
+          else visibleTargets.delete(entry.target);
+        });
+        var show = visibleTargets.size === 0;
+        bar.classList.toggle('is-visible', show);
+        bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      }, { root: null, threshold: 0.05 });
+      targets.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
 {%- endunless -%}
